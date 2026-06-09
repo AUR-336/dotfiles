@@ -1,0 +1,171 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 40,
+  "margin-top": 12,
+  "margin-left": 18,
+  "margin-right": 18,
+  "exclusive": true,
+  "passthrough": false,
+
+  "modules-left": [
+    "clock",
+    "cpu",
+    "temperature",
+    "memory",
+    "disk"
+  ],
+  "modules-center": [
+    "hyprland/workspaces",
+    "hyprland/window"
+  ],
+  "modules-right": [
+    "custom/cava",
+    "pulseaudio",
+    "network",
+    "custom/weather",
+    "custom/swaync",
+    "custom/power"
+  ],
+
+  "clock": {
+    "format": "{:%I:%M %p}",
+    "tooltip": true,
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "on-scroll": 1,
+      "format": {
+        "months":   "<span color='#e2e8f0'><b>{}</b></span>",
+        "days":     "<span color='#94a3b8'>{}</span>",
+        "weekdays": "<span color='#8b5cf6'><b>{}</b></span>",
+        "today":    "<span color='#ec4899'><b><u>{}</u></b></span>"
+      }
+    },
+    "actions": {
+      "on-scroll-up":   "shift_up",
+      "on-scroll-down": "shift_down"
+    }
+  },
+
+  "cpu": {
+    "interval": 2,
+    "format": " {usage}%",
+    "tooltip": false
+  },
+
+  "temperature": {
+    "interval": 2,
+    "critical-threshold": 80,
+    "format": " {temperatureC}°C",
+    "tooltip": false
+  },
+
+  "memory": {
+    "interval": 2,
+    "format": " {}%",
+    "tooltip": false
+  },
+
+  "disk": {
+    "interval": 15,
+    "format": " {percentage_used}%",
+    "path": "/"
+  },
+
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "1": "",
+      "2": "",
+      "3": "",
+      "4": "",
+      "5": "",
+      "6": "󰊢",
+      "7": "",
+      "8": "󰙯",
+      "9": "󰨞",
+      "10": "",
+      "urgent": "",
+      "default": ""
+    },
+    "persistent-workspaces": {
+      "DP-3":     [1, 2, 3, 4, 5],
+      "HDMI-A-1": [6, 7, 8, 9, 10]
+    },
+    "on-click": "activate",
+    "on-scroll-up": "hyprctl dispatch workspace e-1",
+    "on-scroll-down": "hyprctl dispatch workspace e+1",
+    "show-special": false,
+    "sort-by-number": true
+  },
+
+  "hyprland/window": {
+    "format": " {title} ",
+    "max-length": 35,
+    "separate-outputs": true,
+    "rewrite": {
+      "(.*)\\s-\\s.*": "$1",
+      "": "Desktop"
+    }
+  },
+
+  "custom/cava": {
+    "exec": "$HOME/.config/waybar/scripts/cava.sh",
+    "format": "{}",
+    "tooltip": false
+  },
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰸈 0%",
+    "format-icons": {
+      "default": ["󰕿", "󰖀", "󰕾"]
+    },
+    "scroll-step": 5,
+    "on-click": "pavucontrol",
+    "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "tooltip-format": "{desc}",
+    "ignored-sinks": ["Easy Effects Sink"]
+  },
+
+  "network": {
+    "format-ethernet": "󰈁",
+    "format-wifi": "󰤨",
+    "format-disconnected": "󰤭",
+    "tooltip-format-ethernet": "{ifname} {ipaddr}/{cidr}",
+    "tooltip-format-wifi": "{essid} {signalStrength}%",
+    "tooltip-format-disconnected": "Sin conexión",
+    "on-click": "kitty --class nmtui -e nmtui",
+    "interval": 2
+  },
+
+  "custom/weather": {
+    "exec": "curl -s 'https://wttr.in/Querétaro?format=1'",
+    "interval": 3600,
+    "format": "{}"
+  },
+
+  "custom/swaync": {
+    "tooltip": false,
+    "format": "{icon}",
+    "format-icons": {
+      "notification":  "󱅫",
+      "none":          "󰂚",
+      "dnd-notification": "󰂛",
+      "dnd-none":      "󰂛"
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  },
+
+  "custom/power": {
+    "format": "⏻",
+    "tooltip": false,
+    "on-click": "wleave -l ~/.config/wleave/layout.json -C ~/.config/wleave/style.css"
+  }
+}

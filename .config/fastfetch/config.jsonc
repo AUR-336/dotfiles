@@ -1,0 +1,73 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+        // Protocolo nativo de Kitty para renderizar tu imagen
+        "type": "kitty",
+        "source": "/home/aurumboy/Downloads/ojo.jpg", 
+        "width": 28,
+        "height": 12,
+        "padding": {
+            "top": 1,
+            "left": 2,
+            "right": 4
+        }
+    },
+    "display": {
+        "separator": "   ",
+        "color": {
+            // "keys": "default" hace que use exactamente los colores de tu Kitty personalizados
+            "keys": "default",
+            "title": "default"
+        }
+    },
+    "modules": [
+        {
+            "type": "title",
+            "key": "   user",
+            "format": "{1}"
+        },
+        {
+            "type": "host",
+            "key": " 󰇄  hname"
+        },
+        {
+            "type": "uptime",
+            "key": " 󱎫  uptime"
+        },
+        {
+            "type": "kernel",
+            "key": "   kernel"
+        },
+        {
+            "type": "terminal",
+            "key": "   term"
+        },
+        {
+            "type": "shell",
+            "key": "   shell"
+        },
+        {
+            "type": "cpu",
+            "key": "   cpu"
+        },
+        {
+            "type": "disk",
+            "key": " 󰋊  disk"
+        },
+        {
+            "type": "memory",
+            "key": " 󰍛  memory"
+        },
+        {
+            "type": "localip",
+            "key": " 󰩟  network"
+        },
+        "break",
+        {
+            "type": "colors",
+            "symbol": "circle"
+        }
+    ]
+}
+
+

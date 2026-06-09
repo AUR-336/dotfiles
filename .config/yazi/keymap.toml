@@ -1,0 +1,8 @@
+[manager]
+keymap = [
+  { on = "l", run = "plugin --sync smart-enter" },
+  { on = "<Enter>", run = "plugin --sync smart-enter" },
+  { on = "h", run = "leave" },
+  { on = ".", run = "hidden toggle" },
+  { on = "z", run = "plugin zoxide" },
+]

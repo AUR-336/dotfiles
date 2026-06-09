@@ -1,0 +1,184 @@
+/* WAYBAR — Barra Única Unificada (80% Ancho) con Celdas de Alto Contraste */
+@import url("../cache/matugen/colors.css");
+
+* {
+  font-family: "Montserrat", "Symbols Nerd Font", sans-serif;
+  font-size: 13px;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+}
+
+window#waybar {
+  background: transparent;
+}
+
+/* =========================================================================
+   CONTENEDOR ÚNICO (Convierte las 3 islas en una sola gran barra continua)
+========================================================================= */
+window#waybar > box {
+  background-color: rgba(1, 0, 9, 0.30); /* Tu negro profundo estático de la estética */
+  border: 1px solid @retro-amber;    /* Tu clásico marco ámbar fijo estilo consola */
+  border-radius: 12px;
+  padding: 4px 8px;
+}
+
+/* Rematamos los contenedores internos para que no interfieran con la barra única */
+.modules-left, .modules-center, .modules-right {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+/* =========================================================================
+   NUEVO ENMARCADO DE ALTO CONTRASTE (Celdas claras y visibles con Matugen)
+========================================================================= */
+#clock, #cpu, #temperature, #memory, #disk,
+#workspaces, #window,
+#custom-cava, #pulseaudio, #network, #custom-weather, #custom-swaync, #custom-power {
+  background-color: @surface-dynamic; /* Fondo dinámico oscuro extraído por Matugen */
+  border: 1px solid @primary-dynamic; /* Borde dinámico que resalta según el wallpaper */
+  border-radius: 8px;
+  padding: 2px 12px;
+  margin: 0 4px; /* Separación entre los bloques flotantes */
+}
+
+/* =========================================
+   MÓDULOS DE LA IZQUIERDA
+========================================= */
+#clock {
+  font-family: "Orbitron", "Symbols Nerd Font", sans-serif;
+  color: @retro-amber; /* Reloj fijo en tu ámbar retro para look clásico */
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+#cpu, #temperature, #memory, #disk {
+  color: @text-dynamic; /* Texto dinámico legible adaptado al fondo */
+}
+
+#clock:hover {
+  background-color: @primary-dynamic;
+  color: @bg-near-black;
+}
+
+/* =========================================
+   MÓDULOS DEL CENTRO
+========================================= */
+#workspaces {
+  padding: 2px 8px;
+}
+
+#window {
+  color: @text-dynamic;
+  font-size: 12px;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+#workspaces button {
+  background-color: transparent;
+  background: transparent;
+  color: @text-dynamic;
+  opacity: 0.5; /* Opaco si está inactivo */
+  padding: 0 5px;
+  min-width: 0;
+  font-size: 15px;
+  transition: all 300ms ease;
+}
+
+#workspaces button:hover {
+  background-color: transparent;
+  background: transparent;
+  color: @primary-dynamic;
+  opacity: 0.9;
+}
+
+#workspaces button.active {
+  background-color: transparent;
+  background: transparent;
+  color: @retro-amber; /* Tu ámbar resalta el espacio activo */
+  opacity: 1.0;
+  font-size: 18px;
+}
+
+#workspaces button.urgent {
+  background-color: transparent;
+  background: transparent;
+  color: #FF8F8F; /* Mantenemos rojo para alertas críticas */
+}
+
+window#waybar .modules-center #window label {
+  background: transparent;
+  background-color: transparent;
+}
+
+/* Línea divisoria interna para separar monitores en tus workspaces */
+#workspaces button:nth-child(6) {
+  margin-left: 6px;
+  border-left: 1px solid @primary-dynamic;
+  padding-left: 8px;
+}
+
+/* =========================================
+   MÓDULOS DEL LA DERECHA
+========================================= */
+#custom-cava {
+  color: @primary-dynamic;
+  padding: 0 12px;
+  font-size: 11px;
+  letter-spacing: -1px;
+}
+
+#pulseaudio {
+  color: @retro-amber;
+}
+
+#network, #custom-weather {
+  color: @text-dynamic;
+}
+
+#custom-swaync {
+  color: @retro-amber;
+}
+
+#custom-power {
+  color: @retro-amber;
+  font-weight: bold;
+  padding: 2px 14px;
+}
+
+/* Efectos hover adaptados al entorno dinámico */
+#pulseaudio:hover, #network:hover, #custom-weather:hover, #custom-swaync:hover { 
+  color: @bg-near-black; 
+  background-color: @primary-dynamic;
+  border-color: @primary-dynamic;
+}
+
+#pulseaudio.muted { color: @dark-brown; }
+#network.disconnected { color: #FF8F8F; }
+#custom-swaync.notification { color: @primary-dynamic; }
+
+#custom-power:hover {
+  color: @bg-near-black;
+  background-color: #FF8F8F; /* Rojo retro en hover para el botón de apagado */
+  border-color: #FF8F8F;
+}
+
+/* =========================================
+   TOOLTIPS
+========================================= */
+tooltip {
+  background-color: @bg-near-black;
+  border: 1px solid @retro-amber;
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+tooltip label {
+  color: @text-dynamic;
+  font-size: 12px;
+}

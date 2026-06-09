@@ -1,0 +1,116 @@
+@define-color text                      rgba(255, 255, 255, 0.9);
+@define-color background-alt  rgba(255, 255, 255, 0.05);
+@define-color selected             rgba(255, 255, 255, 0.2);
+@define-color hover                  rgba(255, 255, 255, 0.1);
+@define-color urgent                 #ff5555;
+@define-color main-color          rgba(255, 255, 255, 0.85);
+@define-color bg                        rgba(255, 255, 255, 0.06);
+
+* {
+  color: @text;
+
+  all: unset;
+  transition: 200ms;
+}
+
+.notification-row {
+  outline: none;
+  margin: 0;
+  padding: 0px;
+}
+
+.floating-notifications.background .notification-row .notification-background {
+  background: @bg;
+  border: 2px solid  rgba(255, 255, 255,  0.5);
+  border-radius: 12px;
+  margin: 16px;
+  padding: 0;
+  transition: background 0.15s ease-in-out;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification {
+  border-radius: 12px;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification.critical {
+  border: 2px solid rgba(255, 85, 85, 0.6);
+  border-radius: 4px;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification.critical .summary {
+  color: #ff5555;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification .notification-content {
+  margin: 10px;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification > *:last-child > * {
+  min-height: 10px;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification > *:last-child > * .notification-action {
+  border-radius: 8px;
+  background-color: @bg ;
+  margin: 6px;
+  border: 1px solid transparent;
+  transition: background 0.15s ease-in-out;
+}
+
+.floating-notifications.background .notification-row .notification-background .notification > *:last-child > * .notification-action:hover {
+  background-color: @hover;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.floating-notifications.background .notification-row .notification-background .notification > *:last-child > * .notification-action:active {
+  background-color: @selected;
+  color: @text;
+}
+
+.image {
+  margin: 0px 12px 0px 0px;
+  border-radius: 5px;
+}
+
+.summary {
+  font-family: "Iosevka Nerd Font Propo";
+  font-weight: bold;
+  font-size: 18px;
+  color: @main-color;
+  padding-bottom: 3px;
+}
+
+.body {
+  font-size: 14px;
+  font-family: "Iosevka Nerd Font Propo";
+  font-weight: bold;
+}
+
+.floating-notifications.background .notification-row .notification-background .close-button {
+  margin: 6px;
+  padding: 2px;
+  border-radius: 6px;
+  background-color: transparent;
+  border: 1px solid transparent;
+}
+
+.floating-notifications.background .notification-row .notification-background .close-button:hover {
+  background-color: @selected;
+}
+
+.floating-notifications.background .notification-row .notification-background .close-button:active {
+  background-color: @selected;
+  color: @text;
+}
+
+.notification.critical progress {
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+}
+
+.notification.low progress,
+.notification.normal progress {
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+}
+

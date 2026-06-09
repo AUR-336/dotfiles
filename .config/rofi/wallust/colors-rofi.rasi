@@ -1,0 +1,16 @@
+* {
+    background: rgba(0,0,8, 0.7);
+    background-transparent: rgba(0,0,8, 0.4);
+    background-alt: rgba(1,0,9, 0.7);
+    foreground: #FBF1E4;
+    selected: #7F767B;
+    active: #9C8E89;
+    urgent: #B9A697;
+
+    /* Añadimos los fallbacks que pide el validador */
+    selected-active: #7F767B;
+    selected-urgent: #B9A697;
+    alternate-normal: rgba(0,0,8, 0.7);
+    alternate-active: rgba(156,142,137, 0.7);
+    alternate-urgent: rgba(185,166,151, 0.7);
+}

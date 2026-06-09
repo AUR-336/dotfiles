@@ -1,0 +1,227 @@
+/* ---- Aurumboy Rofi Config ---- */
+/* Paleta cálida */
+
+configuration {
+    modi:                       "drun,run,filebrowser";
+    show-icons:                 true;
+    display-drun:               "Apps";
+    display-run:                "Run";
+    display-filebrowser:        "Files";
+    display-window:             "Windows";
+    drun-display-format:        "{name}";
+    hover-select:               true;
+    me-select-entry:            "MouseSecondary";
+    me-accept-entry:            "MousePrimary";
+    window-format:              "{w} · {c} · {t}";
+    dpi:                        1;
+    font:                       "Montserrat Medium 10";
+}
+
+/* ---- Colores ---- */
+* {
+    background:         #0d0d0d;
+    background-alt:     #1a1410;
+    foreground:         #e8e8e8;
+    selected:           #d4a574;
+    selected-text:      #0d0d0d;
+    urgent:             #c0392b;
+    active:             #3d2b1f;
+    border-col:         #d4a574;
+}
+
+/* ---- Window ---- */
+window {
+    enabled:            true;
+    fullscreen:         false;
+    transparency:       "real";
+    cursor:             "default";
+    spacing:            0px;
+    border:             2px;
+    border-radius:      16px;
+    border-color:       @border-col;
+    location:           center;
+    anchor:             center;
+    width:              50%;
+    background-color:   @background;
+}
+
+/* ---- Main Box ---- */
+mainbox {
+    padding:            15px;
+    enabled:            true;
+    orientation:        vertical;
+    children:           [ "inputbar", "listbox" ];
+    background-color:   transparent;
+}
+
+/* ---- Inputbar ---- */
+inputbar {
+    enabled:            true;
+    padding:            10px 10px 100px 10px;
+    margin:             10px;
+    background-color:   transparent;
+    border-radius:      12px;
+    orientation:        horizontal;
+    children:           [ "entry", "dummy", "mode-switcher" ];
+    background-image:   url("~/.config/rofi/.current_wallpaper", width);
+}
+
+/* ---- Entry ---- */
+entry {
+    enabled:            true;
+    expand:             false;
+    width:              20%;
+    padding:            10px;
+    border-radius:      10px;
+    background-color:   @selected;
+    text-color:         @selected-text;
+    cursor:             text;
+    placeholder:        "🖥️ Search ";
+    placeholder-color:  inherit;
+}
+
+/* ---- Listbox ---- */
+listbox {
+    spacing:            20px;
+    padding:            20px;
+    background-color:   transparent;
+    orientation:        vertical;
+    children:           [ "message", "listview" ];
+}
+
+/* ---- Listview ---- */
+listview {
+    enabled:            true;
+    columns:            2;
+    lines:              6;
+    cycle:              true;
+    dynamic:            true;
+    scrollbar:          true;
+    layout:             vertical;
+    reverse:            false;
+    fixed-height:       false;
+    fixed-columns:      true;
+    spacing:            10px;
+    background-color:   transparent;
+    border:             0px;
+}
+
+/* ---- Dummy ---- */
+dummy {
+    expand:             true;
+    background-color:   transparent;
+}
+
+/* ---- Mode Switcher ---- */
+mode-switcher {
+    enabled:            true;
+    spacing:            10px;
+    background-color:   transparent;
+}
+
+button {
+    width:              5%;
+    padding:            12px;
+    border-radius:      10px;
+    background-color:   @active;
+    text-color:         @foreground;
+    cursor:             pointer;
+}
+
+button selected {
+    background-color:   @selected;
+    text-color:         @selected-text;
+}
+
+/* ---- Scrollbar ---- */
+scrollbar {
+    width:              4px;
+    border:             0;
+    handle-color:       @border-col;
+    handle-width:       8px;
+    padding:            0;
+}
+
+/* ---- Elements ---- */
+element {
+    enabled:            true;
+    spacing:            10px;
+    padding:            10px;
+    border-radius:      10px;
+    background-color:   transparent;
+    cursor:             pointer;
+}
+
+element normal.normal {
+    background-color:   transparent;
+    text-color:         @foreground;
+}
+element normal.urgent {
+    background-color:   @urgent;
+    text-color:         @foreground;
+}
+element normal.active {
+    background-color:   @active;
+    text-color:         @foreground;
+}
+element selected.normal {
+    background-color:   @selected;
+    text-color:         @selected-text;
+}
+element selected.urgent {
+    background-color:   @urgent;
+    text-color:         @selected-text;
+}
+element selected.active {
+    background-color:   @urgent;
+    text-color:         @selected-text;
+}
+element alternate.normal {
+    background-color:   transparent;
+    text-color:         @foreground;
+}
+element alternate.urgent {
+    background-color:   transparent;
+    text-color:         @foreground;
+}
+element alternate.active {
+    background-color:   transparent;
+    text-color:         @foreground;
+}
+
+element-icon {
+    background-color:   transparent;
+    size:               36px;
+    cursor:             inherit;
+}
+
+element-text {
+    background-color:   transparent;
+    text-color:         inherit;
+    cursor:             inherit;
+    vertical-align:     0.5;
+    horizontal-align:   0.0;
+    font:               "Montserrat Medium 11";
+}
+
+/* ---- Message ---- */
+message {
+    background-color:   transparent;
+    border:             0px;
+}
+
+textbox {
+    padding:            12px;
+    border-radius:      10px;
+    background-color:   @background-alt;
+    text-color:         @foreground;
+    vertical-align:     0.5;
+    horizontal-align:   0.0;
+}
+
+error-message {
+    padding:            12px;
+    border-radius:      16px;
+    background-color:   @background-alt;
+    text-color:         @foreground;
+}
